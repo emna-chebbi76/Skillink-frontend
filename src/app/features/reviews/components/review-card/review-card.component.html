@@ -1,0 +1,13 @@
+<div class="review-card">
+  <div *ngIf="review" class="review-content">
+    <div class="rating">
+      <span *ngFor="let i of [1,2,3,4,5]" 
+            class="star" 
+            [class.filled]="i <= (review.rating || 0)">
+        <i class="fa-solid fa-star"></i>
+      </span>
+    </div>
+    <p class="comment">{{ review.comment }}</p>
+    <span class="date">{{ review.date | date:'dd MMMM yyyy' }}</span>
+  </div>
+</div>

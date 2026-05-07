@@ -1,0 +1,172 @@
+<div class="users-container">
+
+  <!-- Loader -->
+  <div class="loader-overlay" *ngIf="loading">
+    <div class="spinner"></div>
+    <span>Synchronisation Skillink...</span>
+  </div>
+
+  <!-- Erreur -->
+  <div class="error-toast" *ngIf="error">
+    <i class="fas fa-shield-alt"></i>
+    <p>{{ error }}</p>
+  </div>
+
+  <div class="content-wrapper" [hidden]="loading">
+
+    <!-- Header -->
+    <header class="main-header">
+      <div class="title-group">
+        <h1>Utilisateurs</h1>
+        <p>Gérez les <span>{{ clients.length + prestataires.length }}</span> membres actifs de votre réseau</p>
+      </div>
+      <div class="global-stats">
+        <div class="mini-stat">
+          <span class="val">{{ prestataires.length }}</span>
+          <span class="lbl">Prestataires</span>
+        </div>
+        <div class="mini-stat">
+          <span class="val">{{ clients.length }}</span>
+          <span class="lbl">Clients</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="sections-grid">
+
+      <!-- ── Prestataires ── -->
+      <section class="user-section">
+        <div class="section-top">
+          <div class="label-group">
+            <i class="fas fa-certificate"></i>
+            <h2>Prestataires</h2>
+            <span class="count-badge green">{{ prestataires.length }}</span>
+          </div>
+          <div class="glass-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Rechercher un prestataire..."
+                   [(ngModel)]="searchPrestataire"
+                   (ngModelChange)="onSearchPrestataire()">
+          </div>
+        </div>
+
+        <div class="users-grid" *ngIf="filteredPrestataires().length > 0; else emptyP">
+          <div class="elite-card" *ngFor="let u of pagedPrestataires()">
+            <div class="card-header">
+              <div class="status-indicator">En ligne</div>
+              <div class="profile-pic">
+                <img *ngIf="u.avatar" [src]="u.avatar" [alt]="u.prenom">
+                <div class="initials" *ngIf="!u.avatar">{{ getInitials(u) }}</div>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3>{{ u.prenom }} {{ u.nom }}</h3>
+              <span class="role-tag">PRESTATAIRE</span>
+              <p class="small-bio" *ngIf="u.bio">{{ u.bio }}</p>
+            </div>
+            <div class="contact-links">
+              <a [href]="'https://mail.google.com/mail/?view=cm&to=' + u.email"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 title="Écrire à {{ u.email }}"
+                 class="contact-btn email">
+                <i class="far fa-envelope"></i>
+              </a>
+              <a [href]="'tel:' + u.telephone"
+                 title="{{ u.telephone }}"
+                 class="contact-btn phone"
+                 *ngIf="u.telephone">
+                <i class="fas fa-phone-alt"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination prestataires -->
+        <div class="pagination-bar" *ngIf="totalPagesPrestataire() > 1">
+          <button class="pag-btn" (click)="prevPagePrestataire()" [disabled]="pagePrestataire === 0">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <span class="pag-info">
+            {{ pagePrestataire + 1 }} / {{ totalPagesPrestataire() }}
+          </span>
+          <button class="pag-btn" (click)="nextPagePrestataire()" [disabled]="pagePrestataire === totalPagesPrestataire() - 1">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <ng-template #emptyP>
+          <div class="empty-box">Aucun prestataire trouvé.</div>
+        </ng-template>
+      </section>
+
+      <!-- ── Clients ── -->
+      <section class="user-section">
+        <div class="section-top">
+          <div class="label-group">
+            <i class="fas fa-user-circle"></i>
+            <h2>Clients</h2>
+            <span class="count-badge blue">{{ clients.length }}</span>
+          </div>
+          <div class="glass-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Rechercher un client..."
+                   [(ngModel)]="searchClient"
+                   (ngModelChange)="onSearchClient()">
+          </div>
+        </div>
+
+        <ng-container *ngIf="filteredClients().length > 0; else emptyC">
+          <div class="users-grid">
+            <div class="elite-card" *ngFor="let u of pagedClients()">
+              <div class="card-header">
+                <div class="profile-pic">
+                  <img *ngIf="u.avatar" [src]="u.avatar" [alt]="u.prenom">
+                  <div class="initials blue" *ngIf="!u.avatar">{{ getInitials(u) }}</div>
+                </div>
+              </div>
+              <div class="card-info">
+                <h3>{{ u.prenom }} {{ u.nom }}</h3>
+                <span class="role-tag">CLIENT</span>
+                <p class="small-bio" *ngIf="u.bio">{{ u.bio }}</p>
+              </div>
+              <div class="contact-links">
+                <a [href]="'https://mail.google.com/mail/?view=cm&to=' + u.email"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   title="Écrire à {{ u.email }}"
+                   class="contact-btn email">
+                  <i class="far fa-envelope"></i>
+                </a>
+                <a [href]="'tel:' + u.telephone"
+                   title="{{ u.telephone }}"
+                   class="contact-btn phone"
+                   *ngIf="u.telephone">
+                  <i class="fas fa-phone-alt"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination clients -->
+          <div class="pagination-bar" *ngIf="filteredClients().length > 0">
+            <button class="pag-btn" (click)="prevPageClient()" [disabled]="pageClient === 0">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <span class="pag-info">
+              {{ pageClient + 1 }} / {{ totalPagesClient() }}
+            </span>
+            <button class="pag-btn" (click)="nextPageClient()" [disabled]="pageClient === totalPagesClient() - 1">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </ng-container>
+
+        <ng-template #emptyC>
+          <div class="empty-box">Aucun client trouvé.</div>
+        </ng-template>
+      </section>
+
+    </div>
+  </div>
+</div>

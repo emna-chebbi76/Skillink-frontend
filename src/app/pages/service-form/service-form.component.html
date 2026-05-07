@@ -1,0 +1,194 @@
+<div class="service-form-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1>{{ modeEdit ? 'Modifier votre service' : 'Créer une nouvelle offre' }}</h1>
+      <p class="hero-subtitle">
+        {{ modeEdit ? 'Mettez à jour les détails de votre prestation pour rester compétitif.' : 'Présentez votre talent au monde entier et commencez à recevoir des réservations.' }}
+      </p>
+    </div>
+  </section>
+
+  <div class="main-content">
+    <div class="container">
+      <!-- Form Container -->
+      <div class="form-wrapper">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="modern-form">
+          
+          <div class="form-grid">
+            <!-- Left Column: Main Info -->
+            <div class="form-column main-info">
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <h3>Informations Générales</h3>
+                </div>
+                
+                <div class="form-body">
+                  <div class="form-group" [class.has-error]="form.get('titre')?.invalid && form.get('titre')?.touched">
+                    <label for="titre">Titre de la prestation <span class="required">*</span></label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-heading"></i>
+                      <input 
+                        type="text" 
+                        id="titre"
+                        formControlName="titre" 
+                        placeholder="Ex: Expert en Plomberie & Chauffage"
+                      >
+                    </div>
+                    <span class="error-msg" *ngIf="form.get('titre')?.invalid && form.get('titre')?.touched">
+                      Le titre est requis (min. 5 caractères)
+                    </span>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group" [class.has-error]="form.get('categorie')?.invalid && form.get('categorie')?.touched">
+                      <label for="categorie">Catégorie <span class="required">*</span></label>
+                      <div class="input-with-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <select id="categorie" formControlName="categorie">
+                          <option value="">Choisir...</option>
+                          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+                        </select>
+                      </div>
+                      <span class="error-msg" *ngIf="form.get('categorie')?.invalid && form.get('categorie')?.touched">
+                        Sélectionnez une catégorie
+                      </span>
+                    </div>
+
+                    <div class="form-group" [class.has-error]="form.get('ville')?.invalid && form.get('ville')?.touched">
+                      <label for="ville">Ville / Localité <span class="required">*</span></label>
+                      <div class="input-with-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input 
+                          type="text" 
+                          id="ville"
+                          formControlName="ville" 
+                          placeholder="Ex: Tunis, Ariana..."
+                        >
+                      </div>
+                      <span class="error-msg" *ngIf="form.get('ville')?.invalid && form.get('ville')?.touched">
+                        La ville est requise
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="form-group" [class.has-error]="form.get('description')?.invalid && form.get('description')?.touched">
+                    <label for="description">Description détaillée <span class="required">*</span></label>
+                    <textarea 
+                      id="description"
+                      formControlName="description" 
+                      rows="6"
+                      placeholder="Décrivez précisément ce que vous proposez, votre expérience et les outils que vous utilisez..."
+                    ></textarea>
+                    <span class="error-msg" *ngIf="form.get('description')?.invalid && form.get('description')?.touched">
+                      La description est requise (min. 20 caractères)
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Pricing & Options -->
+            <div class="form-column sidebar-info">
+              <div class="form-card pricing-card">
+                <div class="card-header">
+                  <i class="fa-solid fa-tag"></i>
+                  <h3>Tarification & Disponibilité</h3>
+                </div>
+                <div class="form-body">
+                  <div class="form-row">
+                    <div class="form-group" [class.has-error]="form.get('prix')?.invalid && form.get('prix')?.touched">
+                      <label for="prix">Prix <span class="required">*</span></label>
+                      <div class="price-input-wrapper">
+                        <input 
+                          type="number" 
+                          id="prix"
+                          formControlName="prix" 
+                          placeholder="0.00"
+                        >
+                        <span class="currency">DT</span>
+                      </div>
+                      <span class="error-msg" *ngIf="form.get('prix')?.invalid && form.get('prix')?.touched">
+                        Prix minimum 1 DT
+                      </span>
+                    </div>
+                    <div class="form-group">
+                      <label for="unite">Unité</label>
+                      <select id="unite" formControlName="unite">
+                        <option value="heure">par heure</option>
+                        <option value="jour">par jour</option>
+                        <option value="séance">par séance</option>
+                        <option value="repas">par repas</option>
+                        <option value="intervention">par intervention</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="disponibilite">Disponibilité</label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-calendar-check"></i>
+                      <select id="disponibilite" formControlName="disponibilite">
+                        <option value="maintenant">Immédiate</option>
+                        <option value="semaine">En semaine</option>
+                        <option value="weekend">Le weekend</option>
+                        <option value="sur rendez-vous">Sur rendez-vous</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="image">URL de l'image (optionnel)</label>
+                    <div class="input-with-icon">
+                      <i class="fa-solid fa-image"></i>
+                      <input 
+                        type="text" 
+                        id="image"
+                        formControlName="image" 
+                        placeholder="https://images.unsplash.com/..."
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card summary-card">
+                <div class="card-header">
+                  <i class="fa-solid fa-rocket"></i>
+                  <h3>Prêt à publier ?</h3>
+                </div>
+                <div class="form-body">
+                  <p class="summary-text">
+                    Assurez-vous que toutes les informations sont correctes. Une offre bien détaillée augmente vos chances de succès de <strong>40%</strong>.
+                  </p>
+                  <div class="form-actions">
+                    <button 
+                      type="submit" 
+                      [disabled]="form.invalid" 
+                      class="btn btn-primary btn-block"
+                    >
+                      <i class="fa-solid" [ngClass]="modeEdit ? 'fa-floppy-disk' : 'fa-paper-plane'"></i>
+                      {{ modeEdit ? 'Enregistrer les modifications' : 'Publier mon offre' }}
+                    </button>
+                    <button 
+                      type="button"
+                      (click)="onCancel()"
+                      class="btn btn-outline btn-block"
+                    >
+                      <i class="fa-solid fa-rotate-left"></i> Réinitialiser les champs
+                    </button>
+                    <a routerLink="/mes-services" class="btn btn-text btn-block">
+                      <i class="fa-solid fa-arrow-left"></i> Retour aux services
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

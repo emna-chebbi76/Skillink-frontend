@@ -1,0 +1,67 @@
+.submit-review {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+
+  h4 {
+    margin: 0 0 1rem;
+    color: #333;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #666;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: inherit;
+      resize: vertical;
+    }
+  }
+
+  .rating-input {
+    display: flex;
+    gap: 0.5rem;
+    cursor: pointer;
+
+    .star {
+      color: #ddd;
+      font-size: 1.5rem;
+      transition: color 0.2s;
+
+      &:hover,
+      &.filled {
+        color: #ffc107;
+      }
+    }
+  }
+
+  .btn-submit {
+    padding: 0.5rem 1rem;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+
+    &:hover:not(:disabled) {
+      background: #0056b3;
+    }
+
+    &:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+  }
+}

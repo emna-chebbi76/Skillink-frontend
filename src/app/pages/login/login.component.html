@@ -1,0 +1,72 @@
+<div class="auth-container">
+  <!-- Left Side: Professional Background with Visuals -->
+  <div class="auth-left">
+    <div class="background-image" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=80');"></div>
+    <div class="overlay"></div>
+    <div class="left-content">
+      <div class="logo-section" routerLink="/">
+        <div class="logo-icon">
+          <svg width="48" height="48" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="auth-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--green)" />
+                <stop offset="100%" stop-color="var(--green-dark)" />
+              </linearGradient>
+            </defs>
+            <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="url(#auth-logo-grad)" stroke-width="2.5" stroke-linejoin="round" fill="var(--green-light)" fill-opacity="0.2"/>
+            <path d="M14 15C14 15 16 12 20 12C24 12 26 15 26 18C26 21 24 22 20 22C16 22 14 23 14 26C14 29 16 32 20 32C24 32 26 29 26 29" stroke="url(#auth-logo-grad)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="28" cy="12" r="3" fill="var(--green)">
+              <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite" />
+            </circle>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Skillink</span>
+          <span class="brand-tagline">Services de confiance</span>
+        </div>
+      </div>
+
+      <div class="testimonial-section">
+        <blockquote class="testimonial-quote">
+          <p>"Trouvez les talents authentiques là où vous vivez"</p>
+        </blockquote>
+        <p class="testimonial-author">Skillink Community</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Modern Login Form -->
+  <div class="auth-right">
+    <div class="form-container">
+      <div class="form-header">
+        <h1 class="form-title">Bon retour !</h1>
+        <p class="form-subtitle">Connectez-vous à votre compte Skillink.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <div class="form-field">
+          <label for="email" class="field-label">Adresse email</label>
+          <input id="email" type="email" formControlName="email" class="form-input" placeholder="votre@email.tn" autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="password" class="field-label">Mot de passe</label>
+          <input id="password" type="password" formControlName="password" class="form-input" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <div class="error-box" *ngIf="errorMessage">
+          <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+          <span class="error-text">{{ errorMessage }}</span>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="loginForm.invalid">
+          <span class="btn-text">Se connecter</span>
+        </button>
+
+        <p class="register-link">
+          Vous n'avez pas de compte ? <a routerLink="/register">Créer un compte</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>

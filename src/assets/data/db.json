@@ -1,0 +1,294 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "prenom": "Admin",
+      "nom": "Skillink",
+      "email": "admin@example.com",
+      "password": "password123",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "prenom": "Ali",
+      "nom": "Ben Salem",
+      "email": "ali@example.com",
+      "password": "password123",
+      "role": "prestataire",
+      "avatar": null,
+      "telephone": "+216 22 123 456",
+      "bio": "Expert en plomberie et réparations domestiques depuis 10 ans."
+    },
+    {
+      "id": 4,
+      "prenom": "Sonia",
+      "nom": "Mansour",
+      "email": "sonia@example.com",
+      "password": "password123",
+      "role": "prestataire",
+      "avatar": null,
+      "telephone": "+216 98 765 432",
+      "bio": "Professeure de mathématiques passionnée par l'enseignement."
+    },
+    {
+      "id": 5,
+      "prenom": "Karim",
+      "nom": "Zghal",
+      "email": "karim@example.com",
+      "password": "password123",
+      "role": "prestataire",
+      "avatar": null,
+      "telephone": "+216 50 111 222",
+      "bio": "Chef cuisinier spécialisé dans la gastronomie tunisienne."
+    },
+    {
+      "id": 6,
+      "prenom": "Leila",
+      "nom": "Amri",
+      "email": "leila@example.com",
+      "password": "password123",
+      "role": "prestataire",
+      "avatar": null,
+      "telephone": "+216 21 333 444",
+      "bio": "Spécialiste en jardinage et aménagement d'espaces verts."
+    },
+    {
+      "id": 7,
+      "prenom": "Yassine",
+      "nom": "Trabelsi",
+      "email": "yassine@example.com",
+      "password": "password123",
+      "role": "prestataire",
+      "avatar": null,
+      "telephone": "+216 25 555 666",
+      "bio": "Expert en bien-être et massages thérapeutiques."
+    },
+    {
+      "id": 8,
+      "prenom": "Fatma",
+      "nom": "Jaziri",
+      "email": "fatma@example.com",
+      "password": "password123",
+      "role": "prestataire",
+      "avatar": null,
+      "telephone": "+216 29 777 888",
+      "bio": "Professionnelle du nettoyage et de l'organisation d'intérieur."
+    },
+    {
+      "id": 9,
+      "prenom": "Sami",
+      "nom": "Karray",
+      "email": "sami@example.com",
+      "password": "password123",
+      "role": "prestataire",
+      "avatar": null,
+      "telephone": "+216 52 999 000",
+      "bio": "Ingénieur informatique expert en dépannage et réseaux."
+    },
+    {
+      "id": 3,
+      "prenom": "Utilisateur",
+      "nom": "Test",
+      "email": "user@example.com",
+      "password": "password123",
+      "role": "client",
+      "avatar": null,
+      "telephone": "+216 55 987 654",
+      "bio": "Je cherche des services de qualité sur Skillink."
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "titre": "Réparation Plomberie Professionnelle",
+      "description": "Expertise complète en plomberie : débouchage, réparation de fuites, installation de sanitaires et entretien de chauffe-eau. Travail soigné et garanti.",
+      "prix": 50,
+      "unite": "heure",
+      "categorie": "Réparation",
+      "ville": "Tunis",
+      "lat": 36.8065,
+      "lng": 10.1815,
+      "prestataireId": 2,
+      "noteMoyenne": 4.8,
+      "nbAvis": 12,
+      "disponibilite": "maintenant",
+      "image": "https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "id": 2,
+      "titre": "Cours de Mathématiques - Tous niveaux",
+      "description": "Accompagnement personnalisé en mathématiques du collège au lycée. Méthodologie adaptée pour booster les résultats et la confiance en soi.",
+      "prix": 30,
+      "unite": "heure",
+      "categorie": "Cours",
+      "ville": "Sousse",
+      "lat": 35.8256,
+      "lng": 10.6369,
+      "prestataireId": 4,
+      "noteMoyenne": 4.5,
+      "nbAvis": 8,
+      "disponibilite": "semaine",
+      "image": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "id": 3,
+      "titre": "Chef à domicile - Gastronomie Tunisienne",
+      "description": "Vivez une expérience culinaire d'exception chez vous. Menu personnalisé mettant en valeur les produits locaux et les recettes traditionnelles revisitées.",
+      "prix": 80,
+      "unite": "repas",
+      "categorie": "Cuisine",
+      "ville": "Tunis",
+      "lat": 36.8189,
+      "lng": 10.1659,
+      "prestataireId": 5,
+      "noteMoyenne": 4.9,
+      "nbAvis": 25,
+      "disponibilite": "weekend",
+      "image": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "id": 4,
+      "titre": "Entretien de Jardin & Paysagisme",
+      "description": "Création et entretien de vos espaces extérieurs. Taille de haies, tonte de pelouse, plantation et conseils paysagers personnalisés.",
+      "prix": 40,
+      "unite": "heure",
+      "categorie": "Jardinage",
+      "ville": "La Marsa",
+      "lat": 36.8781,
+      "lng": 10.3312,
+      "prestataireId": 6,
+      "noteMoyenne": 4.7,
+      "nbAvis": 15,
+      "disponibilite": "maintenant",
+      "image": "https://images.unsplash.com/photo-1592419044706-39796d40f98c?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "id": 5,
+      "titre": "Massage Relaxant & Spa à domicile",
+      "description": "Offrez-vous une parenthèse de bien-être absolu. Techniques de relaxation profonde et huiles essentielles pour évacuer le stress du quotidien.",
+      "prix": 60,
+      "unite": "séance",
+      "categorie": "Bien-être",
+      "ville": "Tunis",
+      "lat": 36.8324,
+      "lng": 10.2356,
+      "prestataireId": 7,
+      "noteMoyenne": 5.0,
+      "nbAvis": 10,
+      "disponibilite": "semaine",
+      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "id": 6,
+      "titre": "Nettoyage Professionnel & Organisation",
+      "description": "Service de nettoyage minutieux pour votre domicile ou bureau. Utilisation de produits respectueux de l'environnement et organisation optimale des espaces.",
+      "prix": 45,
+      "unite": "heure",
+      "categorie": "Nettoyage",
+      "ville": "Ariana",
+      "lat": 36.8665,
+      "lng": 10.1647,
+      "prestataireId": 8,
+      "noteMoyenne": 4.6,
+      "nbAvis": 18,
+      "disponibilite": "maintenant",
+      "image": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "id": 7,
+      "titre": "Dépannage Informatique & Réseau",
+      "description": "Réparation matérielle et logicielle, installation système, sécurité réseau et conseils high-tech. Intervention rapide à domicile ou à distance.",
+      "prix": 55,
+      "unite": "intervention",
+      "categorie": "Informatique",
+      "ville": "Tunis",
+      "lat": 36.8001,
+      "lng": 10.1865,
+      "prestataireId": 9,
+      "noteMoyenne": 4.8,
+      "nbAvis": 22,
+      "disponibilite": "semaine",
+      "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "serviceId": 1,
+      "clientId": 3,
+      "date": "2026-04-25",
+      "time": "10:00",
+      "nbPersonnes": 4,
+      "total": 180,
+      "status": "Confirmé"
+    },
+    {
+      "id": 2,
+      "serviceId": 1,
+      "clientId": 3,
+      "date": "2026-04-26",
+      "time": "14:00",
+      "nbPersonnes": 2,
+      "total": 90,
+      "status": "Confirmé"
+    },
+    {
+      "id": 3,
+      "serviceId": 1,
+      "clientId": 3,
+      "date": "2026-04-27",
+      "time": "11:00",
+      "nbPersonnes": 3,
+      "total": 135,
+      "status": "En attente"
+    },
+    {
+      "id": 4,
+      "serviceId": 1,
+      "clientId": 3,
+      "date": "2026-04-23",
+      "time": "09:00",
+      "nbPersonnes": 5,
+      "total": 225,
+      "status": "Annulé"
+    },
+    {
+      "id": 5,
+      "serviceId": 1,
+      "clientId": 3,
+      "date": "2026-04-28",
+      "time": "15:00",
+      "nbPersonnes": 1,
+      "total": 50,
+      "status": "Confirmé"
+    },
+    {
+      "id": 6,
+      "serviceId": 1,
+      "clientId": 3,
+      "date": "2026-04-29",
+      "time": "16:00",
+      "nbPersonnes": 2,
+      "total": 120,
+      "status": "En attente"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 2,
+      "text": "Nouvelle réservation reçue pour Plomberie",
+      "time": "Il y a 2h",
+      "type": "info"
+    }
+  ],
+  "categories": [
+    { "id": 1, "name": "Réparation", "description": "Services de réparation et maintenance" },
+    { "id": 2, "name": "Cours", "description": "Cours particuliers et formations" },
+    { "id": 3, "name": "Cuisine", "description": "Services culinaires et chef à domicile" },
+    { "id": 4, "name": "Jardinage", "description": "Entretien de jardins et espaces verts" },
+    { "id": 5, "name": "Bien-être", "description": "Massage, spa et relaxation" },
+    { "id": 6, "name": "Nettoyage", "description": "Nettoyage professionnel et organisation" },
+    { "id": 7, "name": "Informatique", "description": "Dépannage informatique et réseau" }
+  ]
+}

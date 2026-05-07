@@ -1,0 +1,166 @@
+<div class="reservations-page">
+  <div class="container">
+    <div class="page-header">
+      <h1>Mes réservations</h1>
+      <p>Gérez vos rendez-vous et vos services planifiés</p>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Chargement de vos réservations...</p>
+    </div>
+
+    <div *ngIf="!loading && reservations.length === 0" class="empty-state card">
+      <div class="empty-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+      <h3>Aucune réservation</h3>
+      <p>Vous n'avez pas encore planifié de services.</p>
+      <button routerLink="/explorer" class="btn-primary">Explorer les services</button>
+    </div>
+
+    <div *ngIf="!loading && reservations.length > 0" class="reservations-grid">
+      <div *ngFor="let res of paginatedReservations" class="reservation-card card">
+        <div class="service-preview">
+          <img [src]="res.service?.image || 'assets/images/placeholder-service.jpg'" [alt]="res.service?.titre">
+          <div class="service-info">
+            <div class="title-header">
+              <h3>{{ res.service?.titre }}</h3>
+              <div class="card-status" [ngClass]="'status-' + res.status.toLowerCase().replace(' ', '-')">
+                {{ res.status }}
+              </div>
+            </div>
+            <span class="category">{{ res.service?.categorie }}</span>
+          </div>
+        </div>
+
+        <div class="reservation-details">
+          <div class="detail-item">
+            <i class="fa-regular fa-calendar"></i>
+            <span>{{ res.date | date:'fullDate':'':'fr-FR' }}</span>
+          </div>
+          <div class="detail-item">
+            <i class="fa-regular fa-clock"></i>
+            <span>{{ res.time }}</span>
+          </div>
+          <div class="detail-item price">
+            <i class="fa-solid fa-wallet"></i>
+            <span>{{ res.total }} DT</span>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button (click)="modifier(res)" class="btn-edit">
+            <i class="fa-solid fa-pen"></i> Modifier
+          </button>
+          <button (click)="annuler(res.id)" class="btn-cancel">
+            <i class="fa-solid fa-trash-can"></i> Annuler
+          </button>
+        </div>
+
+        <!-- Review section pour les réservations terminées -->
+        <div class="review-section" *ngIf="res.status === 'Terminé' && !res.hasReviewed">
+          <app-submit-review
+            [reservationId]="res.id"
+            [prestataireId]="res.service?.prestataireId"
+            [serviceName]="res.service?.titre || ''"
+            (reviewSubmitted)="onReviewSubmitted(res)"
+          />
+        </div>
+
+        <div class="review-done-badge" *ngIf="res.status === 'Terminé' && res.hasReviewed">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Avis publié</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Paginator (Material Style) -->
+    <div class="custom-paginator" *ngIf="!loading && reservations.length > 0">
+      <div class="paginator-controls">
+        <div class="items-per-page">
+          <label>Items per page:</label>
+          <select [value]="pageSize" (change)="onPageSizeChange($event)">
+            <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="paginator-range">
+          {{ currentPage * pageSize + 1 }} – {{ (currentPage + 1) * pageSize > reservations.length ? reservations.length : (currentPage + 1) * pageSize }} of {{ reservations.length }}
+        </div>
+
+        <div class="paginator-arrows">
+          <button class="arrow-btn" [disabled]="currentPage === 0" (click)="onPageChange(currentPage - 1)">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="arrow-btn" [disabled]="currentPage >= totalPages - 1" (click)="onPageChange(currentPage + 1)">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Modification -->
+  <div class="modal-overlay" *ngIf="showEditModal" (click)="closeModal()">
+    <div class="modal-content card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Modifier ma réservation</h2>
+        <button class="btn-close" (click)="closeModal()">×</button>
+      </div>
+
+      <div class="modal-body" *ngIf="selectedBooking">
+        <div class="service-summary">
+          <img [src]="selectedBooking!.service?.image || 'assets/images/placeholder-service.jpg'" alt="">
+          <div>
+            <h3>{{ selectedBooking!.service?.titre }}</h3>
+            <p>{{ selectedBooking!.service?.prix }} DT</p>
+          </div>
+        </div>
+
+        <form class="edit-form">
+          <div class="form-group">
+            <label for="date"><i class="fa-regular fa-calendar"></i> Date</label>
+            <input type="date" id="date" [(ngModel)]="editData.date" name="date">
+          </div>
+
+          <div class="form-group">
+            <label for="time"><i class="fa-regular fa-clock"></i> Heure</label>
+            <input type="time" id="time" [(ngModel)]="editData.time" name="time">
+          </div>
+
+          <div class="price-preview">
+            <span>Total estimé :</span>
+            <span class="total-amount">{{ selectedBooking!.service?.prix || 0 }} DT</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-outline" (click)="closeModal()">Annuler</button>
+        <button class="btn-primary" (click)="confirmUpdate()">
+          Enregistrer les modifications
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmation d'Annulation -->
+  <div class="modal-overlay" *ngIf="showCancelModal" (click)="closeCancelModal()">
+    <div class="modal-content modal-danger card" (click)="$event.stopPropagation()">
+      <div class="modal-body text-center">
+        <div class="danger-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h2>Annuler la réservation ?</h2>
+        <p>Cette action est irréversible. Êtes-vous sûr de vouloir annuler ce service ?</p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-outline" (click)="closeCancelModal()">Conserver</button>
+        <button class="btn-danger" (click)="confirmCancel()">
+          <i class="fa-solid fa-trash-can"></i> Confirmer l'annulation
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

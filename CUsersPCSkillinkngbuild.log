@@ -1,0 +1,251 @@
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+✔ Browser application bundle generation complete.
+
+Warning: src/app/pages/explorer/explorer.component.html:188:43 - warning NG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be replaced with the '.' operator.
+
+188                   {{ service.prestataire?.prenom }} {{ service.prestataire?.nom?.charAt(0) }}.
+                                              ~~~~~~
+
+  src/app/pages/explorer/explorer.component.ts:18:16
+    18   templateUrl: './explorer.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component ExplorerComponent.
+
+
+Warning: src/app/pages/explorer/explorer.component.html:188:77 - warning NG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be replaced with the '.' operator.
+
+188                   {{ service.prestataire?.prenom }} {{ service.prestataire?.nom?.charAt(0) }}.
+                                                                                ~~~
+
+  src/app/pages/explorer/explorer.component.ts:18:16
+    18   templateUrl: './explorer.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component ExplorerComponent.
+
+
+Warning: C:/Users/PC/Skillink/src/app/pages/admin/admin.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 16.33 kB with a total of 18.33 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/dashboard/dashboard.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 14.48 kB with a total of 16.48 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/explorer/explorer.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 23.88 kB with a total of 25.88 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/home/home.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 5.77 kB with a total of 7.77 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/login/login.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 3.96 kB with a total of 5.96 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/mes-services/mes-services.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 15.44 kB with a total of 17.44 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/messages/messages.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 5.16 kB with a total of 7.16 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/profil/profil.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 6.26 kB with a total of 8.26 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/provider-bookings/provider-bookings.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 6.67 kB with a total of 8.67 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/register/register.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 3.54 kB with a total of 5.54 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/reservations/reservations.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 18.79 kB with a total of 20.79 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/service-detail/service-detail.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 23.23 kB with a total of 25.23 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/pages/service-form/service-form.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 16.04 kB with a total of 18.04 kB.
+
+Warning: C:/Users/PC/Skillink/src/app/shared/navbar/navbar.component.scss exceeded maximum budget. Budget 2.00 kB was not met by 14.99 kB with a total of 16.99 kB.
+
+Warning: C:\Users\PC\Skillink\src\app\pages\explorer\explorer.component.ts depends on 'leaflet'. CommonJS or AMD dependencies can cause optimization bailouts.
+For more info see: https://angular.io/guide/build#configuring-commonjs-dependencies
+
+
+
+./src/app/pages/dashboard/dashboard.component.ts - Error: Module build failed (from ./node_modules/@angular-devkit/build-angular/src/tools/babel/webpack-loader.js):
+SyntaxError: C:\Users\PC\Skillink\src\app\pages\dashboard\dashboard.component.ts: Unexpected token (278:18)
+
+  276 |         loadData();
+  277 |         void {
+> 278 |             this: .bookingService.getForProvider().subscribe(bookings => {
+      |                   ^
+  279 |                 this.bookings = bookings.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  280 |                 // Calculer les stats
+  281 |                 this.stats.reservations = bookings.length;
+
+Error: src/app/pages/dashboard/dashboard.component.html:9:48 - error TS2339: Property 'toggleAgenda' does not exist on type 'DashboardComponent'.
+
+9       <button class="btn btn-outline" (click)="toggleAgenda()">
+                                                 ~~~~~~~~~~~~
+
+  src/app/pages/dashboard/dashboard.component.ts:12:16
+    12   templateUrl: './dashboard.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component DashboardComponent.
+
+
+Error: src/app/pages/dashboard/dashboard.component.html:149:59 - error TS2339: Property 'toggleAgenda' does not exist on type 'DashboardComponent'.
+
+149   <div class="agenda-overlay" *ngIf="showAgenda" (click)="toggleAgenda()">
+                                                              ~~~~~~~~~~~~
+
+  src/app/pages/dashboard/dashboard.component.ts:12:16
+    12   templateUrl: './dashboard.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component DashboardComponent.
+
+
+Error: src/app/pages/dashboard/dashboard.component.html:161:44 - error TS2339: Property 'toggleAgenda' does not exist on type 'DashboardComponent'.
+
+161         <button class="close-btn" (click)="toggleAgenda()">
+                                               ~~~~~~~~~~~~
+
+  src/app/pages/dashboard/dashboard.component.ts:12:16
+    12   templateUrl: './dashboard.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component DashboardComponent.
+
+
+Error: src/app/pages/dashboard/dashboard.component.html:204:50 - error TS2339: Property 'toggleAgenda' does not exist on type 'DashboardComponent'.
+
+204         <button class="btn btn-primary" (click)="toggleAgenda()">Fermer</button>
+                                                     ~~~~~~~~~~~~
+
+  src/app/pages/dashboard/dashboard.component.ts:12:16
+    12   templateUrl: './dashboard.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component DashboardComponent.
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:60:10 - error TS2339: Property 'loadData' does not exist on type 'DashboardComponent'.
+
+60     this.loadData();
+            ~~~~~~~~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:63:3 - error TS2304: Cannot find name 'loadData'.
+
+63   loadData(): void {
+     ~~~~~~~~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:63:13 - error TS1005: ';' expected.
+
+63   loadData(): void {
+               ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:64:9 - error TS1005: ':' expected.
+
+64     this.bookingService.getForProvider().subscribe(bookings => {
+           ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:64:52 - error TS7006: Parameter 'bookings' implicitly has an 'any' type.
+
+64     this.bookingService.getForProvider().subscribe(bookings => {
+                                                      ~~~~~~~~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:65:38 - error TS7006: Parameter 'a' implicitly has an 'any' type.
+
+65       this.bookings = bookings.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                                        ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:65:41 - error TS7006: Parameter 'b' implicitly has an 'any' type.
+
+65       this.bookings = bookings.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                                           ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:70:17 - error TS7006: Parameter 'b' implicitly has an 'any' type.
+
+70         .filter(b => b.status === 'Confirmé' || b.status === 'Terminé')
+                   ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:71:18 - error TS7006: Parameter 'acc' implicitly has an 'any' type.
+
+71         .reduce((acc, b) => acc + b.total, 0);
+                    ~~~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:71:23 - error TS7006: Parameter 'b' implicitly has an 'any' type.
+
+71         .reduce((acc, b) => acc + b.total, 0);
+                         ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:72:7 - error TS1005: ',' expected.
+
+72     });
+         ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:75:3 - error TS2304: Cannot find name 'toggleAgenda'.
+
+75   toggleAgenda(): void {
+     ~~~~~~~~~~~~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:75:17 - error TS1005: ';' expected.
+
+75   toggleAgenda(): void {
+                   ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:76:9 - error TS1005: ':' expected.
+
+76     this.showAgenda = !this.showAgenda;
+           ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:76:39 - error TS1005: ',' expected.
+
+76     this.showAgenda = !this.showAgenda;
+                                         ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:77:13 - error TS1005: ',' expected.
+
+77     if (this.showAgenda) {
+               ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:77:24 - error TS1005: ',' expected.
+
+77     if (this.showAgenda) {
+                          ~
+
+
+Error: src/app/pages/dashboard/dashboard.component.ts:77:26 - error TS1136: Property assignment expected.
+
+77     if (this.showAgenda) {
+                            ~
+
+
+Error: C:/Users/PC/Skillink/src/app/pages/admin/admin.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 14.33 kB with a total of 18.33 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/dashboard/dashboard.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 12.48 kB with a total of 16.48 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/explorer/explorer.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 21.88 kB with a total of 25.88 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/home/home.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 3.77 kB with a total of 7.77 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/login/login.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 1.96 kB with a total of 5.96 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/mes-services/mes-services.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 13.44 kB with a total of 17.44 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/messages/messages.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 3.16 kB with a total of 7.16 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/profil/profil.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 4.26 kB with a total of 8.26 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/provider-bookings/provider-bookings.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 4.67 kB with a total of 8.67 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/register/register.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 1.54 kB with a total of 5.54 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/reservations/reservations.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 16.79 kB with a total of 20.79 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/service-detail/service-detail.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 21.23 kB with a total of 25.23 kB.
+
+Error: C:/Users/PC/Skillink/src/app/pages/service-form/service-form.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 14.04 kB with a total of 18.04 kB.
+
+Error: C:/Users/PC/Skillink/src/app/shared/navbar/navbar.component.scss exceeded maximum budget. Budget 4.00 kB was not met by 12.99 kB with a total of 16.99 kB.
+
+

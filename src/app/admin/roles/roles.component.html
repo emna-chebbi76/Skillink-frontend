@@ -1,0 +1,162 @@
+<div class="roles-page">
+
+  <!-- Loader -->
+  <div class="loader-overlay" *ngIf="loading">
+    <div class="spinner"></div>
+    <span>Chargement...</span>
+  </div>
+
+  <div [hidden]="loading">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h1>Gestion des Rôles</h1>
+        <p>Promouvoir un client en prestataire ou rétrograder un prestataire</p>
+      </div>
+      <div class="glass-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Rechercher un utilisateur..."
+               [(ngModel)]="search">
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="alert success" *ngIf="success">
+      <i class="fas fa-check-circle"></i> {{ success }}
+    </div>
+    <div class="alert error" *ngIf="error">
+      <i class="fas fa-exclamation-circle"></i> {{ error }}
+    </div>
+
+    <!-- Légende -->
+    <div class="legend">
+      <div class="legend-item">
+        <span class="badge prestataire">Prestataire</span>
+        <span>Peut créer et gérer des services</span>
+      </div>
+      <div class="legend-item">
+        <span class="badge client">Client</span>
+        <span>Peut réserver des services</span>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Utilisateur</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Rôle actuel</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of filtered()" [class.updating]="isUpdating(u.id)">
+            <td>
+              <div class="user-cell">
+                <div class="avatar" [class.prest]="u.role === 'prestataire'"
+                                    [class.client]="u.role === 'client'">
+                  {{ getInitials(u) }}
+                </div>
+                <span class="name">{{ u.prenom }} {{ u.nom }}</span>
+              </div>
+            </td>
+            <td class="email">{{ u.email }}</td>
+            <td class="phone">{{ u.telephone || '—' }}</td>
+            <td>
+              <span class="badge" [class.prestataire]="u.role === 'prestataire'"
+                                  [class.client]="u.role === 'client'">
+                {{ u.role === 'prestataire' ? 'Prestataire' : 'Client' }}
+              </span>
+            </td>
+            <td>
+              <div class="actions">
+                <button class="btn-promote"
+                        *ngIf="u.role === 'client'"
+                        (click)="openConfirm(u, 'promouvoir')"
+                        [disabled]="isUpdating(u.id)">
+                  <i class="fas fa-arrow-up"></i>
+                  {{ isUpdating(u.id) ? '...' : 'Prestataire' }}
+                </button>
+                <button class="btn-demote"
+                        *ngIf="u.role === 'prestataire'"
+                        (click)="openConfirm(u, 'retrograder')"
+                        [disabled]="isUpdating(u.id)">
+                  <i class="fas fa-arrow-down"></i>
+                  {{ isUpdating(u.id) ? '...' : 'Client' }}
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="filtered().length === 0">
+            <td colspan="5" class="empty">
+              <i class="fas fa-users"></i>
+              <p>Aucun utilisateur trouvé</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal Confirmation ── -->
+<div class="modal-overlay" *ngIf="showConfirm" (click)="closeConfirm()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <div class="modal-icon" [class.promote]="confirmAction === 'promouvoir'"
+                             [class.demote]="confirmAction === 'retrograder'">
+      <i class="fas"
+         [class.fa-user-check]="confirmAction === 'promouvoir'"
+         [class.fa-user-minus]="confirmAction === 'retrograder'"></i>
+    </div>
+
+    <div class="modal-content">
+      <h3>
+        {{ confirmAction === 'promouvoir' ? 'Promouvoir en Prestataire' : 'Rétrograder en Client' }}
+      </h3>
+      <p *ngIf="confirmAction === 'promouvoir'">
+        Vous allez accorder le rôle <strong>Prestataire</strong> à
+        <strong>{{ confirmUser?.prenom }} {{ confirmUser?.nom }}</strong>.
+        Il pourra créer et gérer des services sur la plateforme.
+      </p>
+      <p *ngIf="confirmAction === 'retrograder'">
+        Vous allez rétrograder <strong>{{ confirmUser?.prenom }} {{ confirmUser?.nom }}</strong>
+        au rôle <strong>Client</strong>.
+        Il ne pourra plus gérer de services.
+      </p>
+
+      <div class="role-transition">
+        <span class="badge" [class.prestataire]="confirmAction === 'retrograder'"
+                            [class.client]="confirmAction === 'promouvoir'">
+          {{ confirmAction === 'promouvoir' ? 'Client' : 'Prestataire' }}
+        </span>
+        <i class="fas fa-arrow-right transition-arrow"></i>
+        <span class="badge" [class.prestataire]="confirmAction === 'promouvoir'"
+                            [class.client]="confirmAction === 'retrograder'">
+          {{ confirmAction === 'promouvoir' ? 'Prestataire' : 'Client' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeConfirm()">
+        <i class="fas fa-times"></i> Annuler
+      </button>
+      <button class="btn-confirm"
+              [class.promote]="confirmAction === 'promouvoir'"
+              [class.demote]="confirmAction === 'retrograder'"
+              (click)="confirmer()">
+        <i class="fas"
+           [class.fa-check]="confirmAction === 'promouvoir'"
+           [class.fa-arrow-down]="confirmAction === 'retrograder'"></i>
+        {{ confirmAction === 'promouvoir' ? 'Confirmer la promotion' : 'Confirmer la rétrogradation' }}
+      </button>
+    </div>
+
+  </div>
+</div>

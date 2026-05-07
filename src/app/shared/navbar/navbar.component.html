@@ -1,0 +1,170 @@
+<header class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="logo">
+      <div class="logo-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--green)" />
+              <stop offset="100%" stop-color="var(--green-dark)" />
+            </linearGradient>
+          </defs>
+          <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linejoin="round" fill="var(--green-light)" fill-opacity="0.2"/>
+          <path d="M14 15C14 15 16 12 20 12C24 12 26 15 26 18C26 21 24 22 20 22C16 22 14 23 14 26C14 29 16 32 20 32C24 32 26 29 26 29" stroke="url(#logo-grad)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="28" cy="12" r="3" fill="var(--green)">
+            <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="brand-name">Skillink</span>
+        <span class="brand-tagline">Services de confiance</span>
+      </div>
+    </a>
+
+    <!-- Visiteur non connecté -->
+    <nav class="nav-links" *ngIf="!authService.isLoggedIn()">
+      <a routerLink="/login" class="nav-link">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Se connecter
+      </a>
+      <a routerLink="/register" class="btn-primary">
+        <i class="fa-solid fa-user-plus"></i> S'inscrire
+      </a>
+    </nav>
+
+    <!-- Utilisateur connecté -->
+    <nav class="nav-links" *ngIf="authService.isLoggedIn()">
+
+      <!-- Client -->
+      <ng-container *ngIf="authService.isClient()">
+        <a routerLink="/explorer" routerLinkActive="active" class="nav-link">
+          <i class="fa-solid fa-compass"></i> Explorer
+        </a>
+        <a routerLink="/reservations" routerLinkActive="active" class="nav-link">
+          <i class="fa-solid fa-calendar-check"></i> Mes réservations
+        </a>
+        <a routerLink="/mes-avis" routerLinkActive="active" class="nav-link">
+          <i class="fa-solid fa-star"></i> Mes avis
+        </a>
+      </ng-container>
+
+      <!-- Prestataire -->
+      <ng-container *ngIf="authService.isPrestataire()">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          <i class="fa-solid fa-chart-line"></i> Dashboard
+        </a>
+        <a routerLink="/gestion-reservations" routerLinkActive="active" class="nav-link">
+          <i class="fa-solid fa-calendar-check"></i> Réservations
+        </a>
+        <a routerLink="/mes-services" routerLinkActive="active" class="nav-link">
+          <i class="fa-solid fa-briefcase"></i> Mes Services
+        </a>
+      </ng-container>
+
+      <!-- Admin -->
+<ng-container *ngIf="authService.isAdmin()">
+  <a routerLink="/admin/dashboard"  routerLinkActive="active" class="nav-link">
+    <i class="fa-solid fa-chart-pie"></i> Tableau de bord
+  </a>
+  <a routerLink="/admin/categories" routerLinkActive="active" class="nav-link">
+    <i class="fa-solid fa-list-check"></i> Catégories
+  </a>
+  <a routerLink="/admin/users"      routerLinkActive="active" class="nav-link">
+    <i class="fa-solid fa-users"></i> Utilisateurs
+  </a>
+  <a routerLink="/admin/roles"      routerLinkActive="active" class="nav-link">
+    <i class="fa-solid fa-user-gear"></i> Rôles
+  </a>
+</ng-container>
+
+      <!-- Messages — masqué pour l'admin -->
+      <a routerLink="/messages" routerLinkActive="active" class="nav-link"
+         *ngIf="!authService.isAdmin()">
+        <i class="fa-solid fa-comments"></i> Messages
+        <span class="notification-badge" *ngIf="unreadNotifications > 0">
+          {{ unreadNotifications }}
+        </span>
+      </a>
+
+      <!-- Menu utilisateur -->
+      <div class="user-menu" (click)="toggleDropdown()" [class.active]="toggleMenu">
+        <div class="user-chip">
+          <div class="user-av">
+            <img *ngIf="currentUser?.avatar" [src]="currentUser?.avatar" alt="Avatar" class="av-img-sm">
+            <span *ngIf="!currentUser?.avatar">{{ getInitials(currentUser!).toUpperCase() }}</span>
+          </div>
+          <span class="user-name">{{ currentUser?.prenom }}</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="dropdown" *ngIf="toggleMenu">
+          <div class="dropdown-header">
+            <div class="user-info-full">
+              <div class="user-av-lg">
+                <img *ngIf="currentUser?.avatar" [src]="currentUser?.avatar" alt="Avatar" class="av-img-lg">
+                <span *ngIf="!currentUser?.avatar">{{ getInitials(currentUser!).toUpperCase() }}</span>
+              </div>
+              <div class="user-details">
+                <span class="user-full-name">{{ currentUser?.prenom }} {{ currentUser?.nom }}</span>
+                <span class="user-email">{{ currentUser?.email }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <div class="dropdown-content">
+
+            <!-- Prestataire dropdown -->
+            <ng-container *ngIf="authService.isPrestataire()">
+              <a routerLink="/dashboard" class="dropdown-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+              </a>
+              <a routerLink="/gestion-reservations" class="dropdown-item">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Gestion Réservations</span>
+              </a>
+              <a routerLink="/mes-services" class="dropdown-item">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Mes Services</span>
+              </a>
+              <div class="dropdown-divider"></div>
+            </ng-container>
+
+            <!-- Admin dropdown -->
+            <ng-container *ngIf="authService.isAdmin()">
+              <a routerLink="/admin/dashboard" class="dropdown-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Tableau de bord</span>
+              </a>
+              <a routerLink="/admin/categories" class="dropdown-item">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Gestion catégories</span>
+              </a>
+              <a routerLink="/admin/users" class="dropdown-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Utilisateurs</span>
+              </a>
+              <div class="dropdown-divider"></div>
+            </ng-container>
+
+            <a routerLink="/profil" class="dropdown-item">
+              <i class="fa-solid fa-circle-user"></i>
+              <span>Mon profil</span>
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <a (click)="logout()" class="dropdown-item logout-item">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Déconnexion</span>
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm cache:*)",
+      "Bash(npm start:*)",
+      "Bash(ng serve:*)",
+      "Bash(tasklist:*)",
+      "Bash(ng build:*)",
+      "Bash(npx ng:*)"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+<div class="star-rating">
+  <span *ngFor="let i of [1,2,3,4,5]" 
+        class="star" 
+        [class.filled]="i <= rating"
+        (click)="setRating(i)">
+    <i class="fa-solid fa-star"></i>
+  </span>
+</div>

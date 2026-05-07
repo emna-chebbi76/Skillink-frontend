@@ -1,0 +1,123 @@
+<div class="auth-container">
+  <!-- Left Side -->
+  <div class="auth-left">
+    <div class="background-image" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=80');"></div>
+    <div class="overlay"></div>
+    <div class="left-content">
+      <div class="logo-section" routerLink="/">
+        <div class="logo-icon">
+          <svg width="48" height="48" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="auth-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--green)" />
+                <stop offset="100%" stop-color="var(--green-dark)" />
+              </linearGradient>
+            </defs>
+            <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="url(#auth-logo-grad)" stroke-width="2.5" stroke-linejoin="round" fill="var(--green-light)" fill-opacity="0.2"/>
+            <path d="M14 15C14 15 16 12 20 12C24 12 26 15 26 18C26 21 24 22 20 22C16 22 14 23 14 26C14 29 16 32 20 32C24 32 26 29 26 29" stroke="url(#auth-logo-grad)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="28" cy="12" r="3" fill="var(--green)">
+              <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite" />
+            </circle>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Skillink</span>
+          <span class="brand-tagline">Services de confiance</span>
+        </div>
+      </div>
+      <div class="testimonial-section">
+        <blockquote class="testimonial-quote">
+          <p>"Rejoignez une communauté de talents authentiques"</p>
+        </blockquote>
+        <p class="testimonial-author">Skillink Community</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side -->
+  <div class="auth-right">
+    <div class="form-container">
+      <div class="form-header">
+        <h1 class="form-title">Créer un compte</h1>
+        <p class="form-subtitle">Rejoignez Skillink en quelques clics.</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+
+        <!-- Prénom + Nom -->
+        <div class="form-row">
+          <div class="form-field">
+            <label for="prenom" class="field-label">Prénom</label>
+            <input id="prenom" type="text" formControlName="prenom"
+                   placeholder="Ex: Jean" class="form-input">
+            <span *ngIf="form.get('prenom')?.invalid && form.get('prenom')?.touched"
+                  class="error-hint">Prénom requis</span>
+          </div>
+          <div class="form-field">
+            <label for="nom" class="field-label">Nom</label>
+            <input id="nom" type="text" formControlName="nom"
+                   placeholder="Ex: Dupont" class="form-input">
+            <span *ngIf="form.get('nom')?.invalid && form.get('nom')?.touched"
+                  class="error-hint">Nom requis</span>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-field">
+          <label for="email" class="field-label">Adresse email</label>
+          <input id="email" type="email" formControlName="email"
+                 placeholder="jean.dupont@email.com" class="form-input">
+          <span *ngIf="form.get('email')?.invalid && form.get('email')?.touched"
+                class="error-hint">Email invalide</span>
+        </div>
+
+<!-- Téléphone -->
+<div class="form-field">
+  <label for="telephone" class="field-label">Numéro de téléphone</label>
+  <div class="phone-input-wrapper">
+    <span class="phone-prefix">
+      <img src="https://flagcdn.com/w20/tn.png" alt="TN"> +216
+    </span>
+    <input id="telephone" type="tel" formControlName="telephone"
+           placeholder="22 123 456" class="phone-input">
+  </div>
+  <span *ngIf="form.get('telephone')?.invalid && form.get('telephone')?.touched"
+        class="error-hint">Numéro invalide (8 chiffres)</span>
+</div>
+
+        <!-- Mot de passe + Confirmation -->
+        <div class="form-row">
+          <div class="form-field">
+            <label for="password" class="field-label">Mot de passe</label>
+            <input id="password" type="password" formControlName="password"
+                   placeholder="Min. 6 caractères" class="form-input">
+            <span *ngIf="form.get('password')?.invalid && form.get('password')?.touched"
+                  class="error-hint">Minimum 6 caractères</span>
+          </div>
+          <div class="form-field">
+            <label for="confirmPassword" class="field-label">Confirmation</label>
+            <input id="confirmPassword" type="password" formControlName="confirmPassword"
+                   placeholder="Retapez-le" class="form-input">
+            <span *ngIf="form.hasError('passwordMismatch') && form.get('confirmPassword')?.touched"
+                  class="error-hint">Non identique</span>
+          </div>
+        </div>
+
+        <!-- Erreur globale -->
+        <div class="error-box" *ngIf="erreur">
+          <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+          <span class="error-text">{{ erreur }}</span>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="form.invalid">
+          <span class="btn-text">M'inscrire</span>
+        </button>
+
+        <p class="login-link">
+          Déjà membre ? <a routerLink="/login">Connectez-vous</a>
+        </p>
+
+      </form>
+    </div>
+  </div>
+</div>

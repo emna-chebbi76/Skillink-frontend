@@ -1,0 +1,75 @@
+<div class="mes-services-page">
+  <!-- Hero Section with Background Image -->
+  <section class="hero-section">
+    <div class="container">
+      <h1>Mes Offres de Services</h1>
+      <p class="hero-subtitle">Gérez et optimisez vos prestations pour attirer plus de clients sur Skillink.</p>
+    </div>
+  </section>
+
+  <div class="main-content">
+    <div class="container">
+
+      <!-- Loading State -->
+      <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Récupération de vos services...</p>
+      </div>
+
+      <!-- Services Grid -->
+      <div *ngIf="!loading && services.length > 0" class="services-grid">
+        <div *ngFor="let s of services" class="service-card">
+          <!-- Card Image Placeholder/Image -->
+          <div class="card-image">
+            <img [src]="s.image || 'https://images.unsplash.com/photo-1581578731548-c64695ce6958?q=80&w=800&auto=format&fit=crop'" alt="Service image">
+            <span class="category-tag">{{ s.categorie }}</span>
+            <span class="status-tag">
+              <i class="fa-solid fa-check-circle"></i> Actif
+            </span>
+          </div>
+
+          <div class="card-content">
+            <div class="service-header">
+              <h3>{{ s.titre }}</h3>
+              <div class="location">
+                <i class="fa-solid fa-location-dot"></i> {{ s.ville }}
+              </div>
+            </div>
+
+            <div class="service-stats">
+              <div class="stat-item">
+                <span class="stat-label">Tarif</span>
+                <span class="stat-value price">{{ s.prix }} DT / {{ s.unite }}</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Ventes</span>
+                <span class="stat-value">12</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a [routerLink]="['/mes-services/modifier', s.id]" class="btn btn-outline">
+                <i class="fa-solid fa-pen"></i> Modifier
+              </a>
+              <button (click)="supprimer(s.id!)" class="btn btn-outline btn-delete">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!loading && services.length === 0" class="empty-state">
+        <div class="empty-icon">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h2>Aucune offre pour le moment</h2>
+        <p>Commencez par créer votre première offre de service pour être visible par nos clients.</p>
+        <a routerLink="/mes-services/nouveau" class="btn btn-primary" style="background: var(--green); color: white;">
+          Créer mon premier service
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

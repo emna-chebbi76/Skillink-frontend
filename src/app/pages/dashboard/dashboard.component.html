@@ -1,0 +1,149 @@
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <header class="dashboard-header">
+    <div class="welcome-section">
+      <h1>Bonjour, {{ currentUser?.prenom }} 👋</h1>
+      <p class="current-date">{{ today | date: 'EEEE d MMMM y' : '' : 'fr-FR' }} - Tunis</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" routerLink="/mes-services"><i class="fa-solid fa-list-check"></i> Consulter mes offres</button>
+      <button class="btn btn-primary" routerLink="/mes-services/nouveau"><i class="fa-solid fa-plus"></i> Ajouter un service</button>
+    </div>
+  </header>
+
+  <!-- KPI Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon revenue-icon">
+        <i class="fa-solid fa-wallet"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">{{ stats.revenue }} DT</div>
+        <div class="stat-label">Revenus ce mois</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon bookings-icon">
+        <i class="fa-solid fa-calendar-check"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">{{ stats.reservations }}</div>
+        <div class="stat-label">Réservations ce mois</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon rating-icon">
+        <i class="fa-solid fa-star"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">{{ stats.rating }}</div>
+        <div class="stat-label">Note moyenne</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="left-column">
+      <!-- Line Chart: Revenus -->
+      <section class="dashboard-card chart-section">
+        <h3>Évolution des revenus (DT)</h3>
+        <div class="chart-container">
+          <canvas baseChart
+            [data]="lineChartData"
+            [options]="lineChartOptions"
+            [type]="'line'">
+          </canvas>
+        </div>
+      </section>
+
+      <div class="charts-row">
+        <!-- Pie Chart: Activités -->
+        <section class="dashboard-card chart-half">
+          <h3>Répartition des activités</h3>
+          <div class="chart-container-small">
+            <canvas baseChart
+              [data]="pieChartData"
+              [options]="pieChartOptions"
+              [type]="'pie'">
+            </canvas>
+          </div>
+        </section>
+
+        <!-- Donut Chart: Fidélisation -->
+        <section class="dashboard-card chart-half">
+          <h3>Fidélisation clients</h3>
+          <div class="chart-container-small">
+            <canvas baseChart
+              [data]="donutChartData"
+              [options]="donutChartOptions"
+              [type]="'doughnut'">
+            </canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- Avis reçus -->
+      <section class="dashboard-card reviews-section">
+        <div class="reviews-section__header">
+          <h3>Mes avis reçus</h3>
+          <span class="reviews-section__count">{{ myReviews.length }} avis</span>
+        </div>
+
+        <div class="reviews-empty" *ngIf="myReviews.length === 0">
+          <i class="fa-regular fa-star"></i>
+          <p>Aucun avis reçu pour le moment.</p>
+        </div>
+
+        <div class="reviews-list" *ngIf="myReviews.length > 0">
+          <app-review-card
+            *ngFor="let review of myReviews"
+            [review]="review"
+          />
+        </div>
+      </section>
+    </div>
+
+    <div class="right-column">
+      <!-- Recent Notifications -->
+      <section class="dashboard-card sidebar-section">
+        <h3>Notifications récentes</h3>
+        <div class="notification-list">
+          <div class="notification-item" *ngFor="let n of notifications">
+            <div class="notif-dot" [class]="n.type"></div>
+            <div class="notif-content">
+              <p>{{ n.text }}</p>
+              <span class="notif-time">{{ n.time }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rating Distribution -->
+      <section class="dashboard-card sidebar-section">
+        <h3>Répartition des notes</h3>
+        <div class="rating-overview">
+          <div class="rating-main">
+            <span class="big-rating">{{ stats.rating }}</span>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <span class="total-reviews">47 avis</span>
+          </div>
+          <div class="rating-bars">
+            <div class="rating-row" *ngFor="let r of ratings">
+              <span class="star-num">{{ r.stars }}</span>
+              <div class="progress-bg">
+                <div class="progress-fill" [style.width.%]="r.width"></div>
+              </div>
+              <span class="count-num">{{ r.count }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

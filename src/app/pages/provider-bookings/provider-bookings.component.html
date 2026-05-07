@@ -1,0 +1,138 @@
+<div class="provider-bookings-container">
+  <div class="page-header">
+    <div class="title-section">
+      <h1>Gestion des Réservations</h1>
+      <p>Gérez les demandes de vos clients et suivez votre activité</p>
+    </div>
+    <div class="stats-mini">
+      <div class="stat-item">
+        <span class="stat-value">{{ bookings.length }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-item warning">
+        <span class="stat-value">{{ pendingBookingsCount }}</span>
+        <span class="stat-label">À traiter</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <div class="filter-group">
+      <label>Statut :</label>
+      <div class="filter-chips">
+        <button [class.active]="statusFilter === 'Tous'" (click)="statusFilter = 'Tous'; applyFilters()">Tous</button>
+        <button [class.active]="statusFilter === 'En attente'" (click)="statusFilter = 'En attente'; applyFilters()">En attente</button>
+        <button [class.active]="statusFilter === 'Confirmé'" (click)="statusFilter = 'Confirmé'; applyFilters()">Confirmés</button>
+        <button [class.active]="statusFilter === 'Annulé'" (click)="statusFilter = 'Annulé'; applyFilters()">Annulés</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bookings-content">
+    <div class="loading-overlay" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="bookings-list" *ngIf="!loading && paginatedBookings.length > 0">
+      <div class="booking-card" *ngFor="let b of paginatedBookings">
+        <div class="card-left">
+          <div class="client-avatar">
+            <img *ngIf="b.client?.avatar" [src]="b.client?.avatar" [alt]="b.client?.nom">
+            <span *ngIf="!b.client?.avatar">{{ (b.client?.prenom?.charAt(0) || '') + (b.client?.nom?.charAt(0) || '') }}</span>
+          </div>
+          <div class="booking-info">
+            <div class="service-title-row">
+              <h3>{{ b.service?.titre }}</h3>
+              <span class="category-tag">{{ b.service?.categorie }}</span>
+            </div>
+            
+            <div class="client-details">
+              <p class="client-name">
+                Client : <strong>{{ b.client?.prenom }} {{ b.client?.nom }}</strong>
+              </p>
+              <div class="client-contact">
+                <span *ngIf="b.client?.telephone"><i class="fa-solid fa-phone"></i> {{ b.client?.telephone }}</span>
+                <span *ngIf="b.client?.email"><i class="fa-solid fa-envelope"></i> {{ b.client?.email }}</span>
+              </div>
+            </div>
+
+            <div class="booking-meta">
+              <span><i class="fa-regular fa-calendar"></i> {{ b.date | date:'dd MMMM yyyy' }}</span>
+              <span><i class="fa-regular fa-clock"></i> {{ b.time }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-right">
+          <div class="price-tag">{{ b.total }} DT</div>
+          <div class="status-section">
+            <span class="status-badge" [ngClass]="getStatusBadgeClass(b.status)">{{ b.status }}</span>
+          </div>
+          
+          <div class="actions-group">
+            <!-- Toujours afficher les boutons pour permettre le changement de statut vers n'importe quel état -->
+            <button 
+              *ngIf="b.status !== 'Confirmé'"
+              class="btn-action btn-confirm" 
+              (click)="updateStatus(b.id, 'Confirmé')" 
+              title="Confirmer la réservation"
+            >
+              <i class="fa-solid fa-check"></i> Confirmer
+            </button>
+            
+            <button 
+              *ngIf="b.status !== 'En attente'"
+              class="btn-action btn-pending" 
+              (click)="updateStatus(b.id, 'En attente')" 
+              title="Remettre en attente"
+            >
+              <i class="fa-solid fa-clock-rotate-left"></i> En attente
+            </button>
+
+            <button 
+              *ngIf="b.status !== 'Annulé'"
+              class="btn-action btn-cancel" 
+              (click)="updateStatus(b.id, 'Annulé')" 
+              title="Annuler la réservation"
+            >
+              <i class="fa-solid fa-xmark"></i> Annuler
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && paginatedBookings.length === 0">
+      <div class="empty-icon">
+        <i class="fa-solid fa-calendar-xmark"></i>
+      </div>
+      <h3>Aucune réservation trouvée</h3>
+      <p>Il n'y a pas de réservations correspondant à vos critères actuels.</p>
+    </div>
+
+    <!-- Paginator (Material Style) -->
+    <div class="custom-paginator" *ngIf="!loading && filteredBookings.length > 0">
+      <div class="paginator-controls">
+        <div class="items-per-page">
+          <label>Items per page:</label>
+          <select [value]="itemsPerPage" (change)="onPageSizeChange($event)">
+            <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+        
+        <div class="paginator-range">
+          {{ currentPage * itemsPerPage + 1 }} – {{ (currentPage + 1) * itemsPerPage > filteredBookings.length ? filteredBookings.length : (currentPage + 1) * itemsPerPage }} of {{ filteredBookings.length }}
+        </div>
+        
+        <div class="paginator-arrows">
+          <button class="arrow-btn" [disabled]="currentPage === 0" (click)="goToPage(currentPage - 1)">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="arrow-btn" [disabled]="currentPage >= totalPages - 1" (click)="goToPage(currentPage + 1)">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

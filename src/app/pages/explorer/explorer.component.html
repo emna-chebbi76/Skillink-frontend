@@ -1,0 +1,242 @@
+<div class="explorer-page">
+  <!-- Topbar avec recherche dynamique simplifiée -->
+  <div class="explorer-header-filters">
+    <div class="simple-search-bar">
+      <div class="search-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          [(ngModel)]="searchTerm"
+          (input)="applyFilters()"
+          placeholder="Rechercher un service (ex: Plomberie, Jardinage...)"
+        />
+      </div>
+      <button class="btn-reset-top" (click)="resetFilters()" title="Réinitialiser tous les filtres">
+        <i class="fa-solid fa-arrow-rotate-left"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Layout principal : sidebar + contenu + map -->
+  <div class="explorer-body" [class.sidebar-closed]="!sidebarOpen">
+    <!-- Sidebar filtres avancés -->
+    <div class="sidebar" [class.closed]="!sidebarOpen">
+      <div class="sidebar-header-inline">
+        <h3 class="sidebar-main-title">Filtres</h3>
+        <button class="reset-link" (click)="resetFilters()">Réinitialiser</button>
+      </div>
+
+      <!-- Localisation -->
+      <div class="filter-section">
+        <div class="sidebar-title"><i class="fa-solid fa-location-dot"></i> Localisation</div>
+        
+        <div class="filter-control-group">
+          <label class="control-label">Ville</label>
+          <select class="sidebar-select" [(ngModel)]="selectedCity" (change)="applyFilters()">
+            <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+          </select>
+        </div>
+
+        <div class="filter-control-group">
+          <label class="control-label">Rayon : <span>{{ distanceKm }} km</span></label>
+          <div class="slider-wrap">
+            <input
+              type="range"
+              class="range-slider"
+              min="1"
+              [max]="maxDistance"
+              [(ngModel)]="distanceKm"
+              (input)="applyFilters()"
+            />
+            <div class="range-labels">
+              <span>1 km</span>
+              <span>{{ maxDistance }} km</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="sidebar-title"><i class="fa-solid fa-layer-group"></i> Catégories</div>
+        <div
+          *ngFor="let cat of categories"
+          class="cat-item"
+          [class.active]="cat.active"
+          (click)="toggleCategory(cat)"
+        >
+          <span class="cat-emoji"><i [class]="cat.emoji"></i></span>
+          {{ cat.nom }}
+          <span class="cat-count-badge">{{ cat.count }}</span>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="sidebar-title"><i class="fa-solid fa-star"></i> Note minimale</div>
+        <div class="stars-filter">
+          <span
+            *ngFor="let star of [1,2,3,4,5]; let i = index"
+            class="star"
+            [class.on]="i < minRating"
+            [class.off]="i >= minRating"
+            (click)="setMinRating(i+1)"
+          ><i class="fa-solid fa-star"></i></span>
+          <span class="filter-hint">et plus</span>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="sidebar-title"><i class="fa-solid fa-money-bill-wave"></i> Budget / heure</div>
+        <div class="slider-wrap">
+          <input
+            type="range"
+            class="range-slider"
+            min="0"
+            [max]="maxPrice"
+            [(ngModel)]="selectedPrice"
+            (input)="applyFilters()"
+          />
+          <div class="range-labels">
+            <span>0 DT</span>
+            <span class="range-value">{{ selectedPrice }} DT</span>
+            <span>{{ maxPrice }} DT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="sidebar-title"><i class="fa-solid fa-calendar-check"></i> Disponibilité</div>
+        <div
+          class="cat-item"
+          [class.active]="disponibilite === 'maintenant'"
+          (click)="setDisponibilite('maintenant')"
+        >
+          <span class="cat-emoji"><i class="fa-solid fa-bolt text-amber"></i></span>Maintenant
+        </div>
+        <div
+          class="cat-item"
+          [class.active]="disponibilite === 'semaine'"
+          (click)="setDisponibilite('semaine')"
+        >
+          <span class="cat-emoji"><i class="fa-regular fa-calendar-days text-blue"></i></span>Cette semaine
+        </div>
+        <div
+          class="cat-item"
+          [class.active]="disponibilite === 'weekend'"
+          (click)="setDisponibilite('weekend')"
+        >
+          <span class="cat-emoji"><i class="fa-solid fa-calendar-day text-green"></i></span>Ce weekend
+        </div>
+      </div>
+    </div>
+
+    <!-- Zone de contenu : résultats -->
+    <div class="content-area">
+      <div class="content-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" (click)="toggleSidebar()" [title]="sidebarOpen ? 'Masquer les filtres' : 'Afficher les filtres'">
+            <i class="fa-solid" [class.fa-chevron-left]="sidebarOpen" [class.fa-sliders]="!sidebarOpen"></i>
+          </button>
+          <div class="content-title">
+            {{ filteredServices.length }} services · 
+            <span class="cat-active-list">
+              <ng-container *ngIf="getActiveCategories().length > 0; else all">
+                <span *ngFor="let cat of getActiveCategories(); let last = last">
+                  {{ cat.nom }}<span *ngIf="!last"> · </span>
+                </span>
+              </ng-container>
+              <ng-template #all>Toutes catégories</ng-template>
+            </span>
+            · {{ selectedCity }}
+          </div>
+        </div>
+        <select class="sort-select" [(ngModel)]="sortOption" (change)="applyFilters()">
+          <option value="recents">Trier : Plus récents</option>
+          <option value="proche">Plus proche</option>
+          <option value="notes">Mieux notés</option>
+          <option value="prix_croissant">Prix croissant</option>
+          <option value="prix_decroissant">Prix décroissant</option>
+        </select>
+      </div>
+
+      <div class="cards-grid">
+        <div
+          *ngFor="let service of filteredServices"
+          class="service-card"
+          [class.featured]="service.noteMoyenne && service.noteMoyenne >= 4.8"
+          [routerLink]="['/service', service.id]"
+        >
+          <div class="card-img-wrap">
+            <img [src]="service.image || 'assets/images/placeholder-service.jpg'" [alt]="service.titre" class="card-img">
+            <div class="new-badge" *ngIf="isNewService(service)">Nouveau</div>
+            <div class="status-badge" [ngClass]="getAvailabilityClass(service)">
+              {{ getAvailabilityText(service) }}
+            </div>
+            <button class="btn-message-float" (click)="contactProvider($event, service)" title="Envoyer un message">
+              <i class="fa-regular fa-message"></i>
+            </button>
+          </div>
+          <div class="card-main">
+            <div class="card-top">
+              <div class="provider-info">
+                <div
+                  class="provider-av"
+                  [style.background]="getAvatarColor(service.prestataire.nom)"
+                >
+                  {{ getInitials(service.prestataire.prenom || '', service.prestataire.nom || '') }}
+                </div>
+                <div class="provider-details">
+                  <div class="provider-name">
+                  {{ service.prestataire.prenom }} {{ (service.prestataire.nom || '')[0] }}.
+                </div>
+                  <div class="provider-meta">
+                    <span class="role-text">{{ service.categorie }}</span>
+                    <span class="dot">·</span>
+                    <span class="distance-text">{{ getServiceDistance(service) }} km</span>
+                  </div>
+                </div>
+              </div>
+              <div class="status-badge" [ngClass]="getAvailabilityClass(service)">
+                {{ getAvailabilityText(service) }}
+              </div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="service-title">{{ service.titre }}</h3>
+              <div class="service-tags">
+                <span class="tag" *ngFor="let tag of getServiceTags(service)">{{ tag }}</span>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="price-section">
+                <span class="price-amount">{{ service.prix }} DT</span>
+                <span class="price-unit">/{{ service.unite }}</span>
+              </div>
+              <div class="rating-section">
+                <div class="rating-box">
+                  <i class="fa-solid fa-star"></i>
+                  <span class="rating-value">{{ service.noteMoyenne || '5.0' }}</span>
+                  <span class="rating-count">({{ service.nbAvis || 0 }})</span>
+                </div>
+                <div class="distance-badge">
+                  {{ getServiceDistance(service) }} km
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="filteredServices.length === 0" class="empty-state">
+        <p>Aucun service ne correspond à vos critères.</p>
+        <button class="btn-outline" (click)="resetFilters()">Réinitialiser les filtres</button>
+      </div>
+    </div>
+
+    <!-- Panneau carte -->
+    <div class="map-panel">
+      <div class="map-area">
+        <div id="map" style="width: 100%; height: 100%;"></div>
+      </div>
+    </div>
+  </div>
+</div>

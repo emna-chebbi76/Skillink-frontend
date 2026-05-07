@@ -1,0 +1,189 @@
+<div class="service-detail" *ngIf="!loading && service">
+  <div class="container page-container">
+    <!-- Breadcrumb Navigation -->
+    <a routerLink="/explorer" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i> Retour aux services
+    </a>
+
+    <!-- Main Content -->
+    <div class="detail-wrapper">
+      <div class="detail-grid">
+        <!-- Image Gallery Section -->
+        <div class="gallery-section">
+          <div class="main-image-card">
+            <img [src]="service.image || 'assets/images/placeholder-service.jpg'" [alt]="service.titre" class="main-image">
+          </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+          <!-- Header with Title and Category -->
+          <div class="info-header">
+            <div class="title-badge">
+              <div class="badges-row">
+                <span class="category-badge">
+                  <i class="fa-solid fa-tag"></i> {{ service.categorie }}
+                </span>
+                <span [class]="'status-badge ' + getAvailabilityClass()">
+                  {{ getAvailabilityText() }}
+                </span>
+              </div>
+              <h1 class="service-title">{{ service.titre }}</h1>
+            </div>
+          </div>
+
+          <!-- Rating and Location -->
+          <div class="meta-bar">
+            <div class="meta-item">
+              <span class="meta-label"><i class="fa-solid fa-location-dot"></i></span>
+              <span class="meta-value">{{ service.ville }}</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item" *ngIf="reviewCount !== undefined">
+              <span class="meta-label star"><i class="fa-solid fa-star"></i></span>
+              <span class="meta-value">
+                {{ averageRating > 0 ? averageRating + '/5' : 'Pas encore noté' }}
+                <span class="avis-count">({{ reviewCount }} avis)</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Description Section -->
+          <div class="description-section">
+            <h2 class="section-title">À propos du service</h2>
+            <p class="description-text">{{ service.description }}</p>
+          </div>
+
+          <!-- Price and CTA -->
+          <div class="price-cta-section">
+            <div class="price-container">
+              <span class="price-label">À partir de</span>
+              <div class="price-display">
+                <span class="price-value">{{ service.prix }}</span>
+                <span class="price-currency">DT</span>
+              </div>
+              <span class="price-unit">par heure</span>
+            </div>
+
+            <div *ngIf="!showBookingForm" class="booking-cta">
+              <button (click)="showBookingForm = true" class="btn-primary">
+                Réserver maintenant
+              </button>
+              <button (click)="contactProvider()" class="btn-outline">
+                <i class="fa-regular fa-message"></i> Envoyer un message
+              </button>
+            </div>
+          </div>
+
+          <!-- Booking Form -->
+          <div *ngIf="showBookingForm" class="booking-card">
+            <div class="booking-header">
+              <div class="header-main">
+                <h3>Planifier votre réservation</h3>
+                <p>Choisissez une date pour commencer</p>
+              </div>
+              <button (click)="showBookingForm = false" class="btn-close" title="Fermer">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <form class="booking-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bookingDate">Date souhaitée</label>
+                  <div class="date-input-wrapper">
+                    <i class="fa-regular fa-calendar"></i>
+                    <input type="date" id="bookingDate" [(ngModel)]="bookingDate" name="bookingDate">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="bookingTime">Heure</label>
+                  <div class="date-input-wrapper">
+                    <i class="fa-regular fa-clock"></i>
+                    <input type="time" id="bookingTime" [(ngModel)]="bookingTime" name="bookingTime">
+                  </div>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-item total">
+                  <span class="label">Total estimé</span>
+                  <span class="value">{{ getTotal() }} DT</span>
+                </div>
+              </div>
+
+              <div class="booking-actions">
+                <button type="button" (click)="bookService()" class="btn-confirm">
+                  <i class="fa-solid fa-check"></i> Confirmer la réservation
+                </button>
+                <button type="button" (click)="showBookingForm = false" class="btn-cancel">
+                  Annuler
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Avis Section -->
+          <div class="reviews-section" *ngIf="reviews.length > 0">
+            <h2 class="section-title">Avis des clients</h2>
+            <div class="reviews-list">
+              <div *ngFor="let review of reviews" class="review-item">
+                <div class="review-header">
+                  <div class="reviewer-info">
+                    <span class="reviewer-name">{{ review.clientName || 'Client' }}</span>
+                    <span class="review-date">{{ review.date | date:'d MMM yyyy' }}</span>
+                  </div>
+                  <div class="review-rating">
+                    <i *ngFor="let i of [1,2,3,4,5]" 
+                       class="fa-solid fa-star" 
+                       [class.active]="i <= review.rating"></i>
+                  </div>
+                </div>
+                <div class="review-body">
+                  <p class="review-comment">{{ review.comment }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reviews-empty" *ngIf="reviews.length === 0 && !loading">
+            <p>Aucun avis pour le moment</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading-container">
+  <div class="spinner"></div>
+  <p>Chargement des détails du service...</p>
+</div>
+
+<!-- Success Modal -->
+<div class="success-overlay" *ngIf="showSuccessModal" (click)="closeSuccessModal()">
+  <div class="success-modal" (click)="$event.stopPropagation()">
+    <div class="success-icon-wrapper">
+      <div class="success-icon-bg"></div>
+      <i class="fa-solid fa-check"></i>
+    </div>
+    <div class="success-content">
+      <h2>Réservation Confirmée !</h2>
+      <p>Félicitations ! Votre réservation pour <strong>{{ service?.titre }}</strong> a été enregistrée avec succès.</p>
+      <div class="success-info-box">
+        <div class="info-row">
+          <i class="fa-regular fa-calendar"></i>
+          <span>{{ bookingDate | date:'fullDate' }} à {{ bookingTime }}</span>
+        </div>
+      </div>
+      <p class="next-steps">Vous pouvez retrouver tous les détails dans votre espace réservations.</p>
+    </div>
+    <div class="success-actions">
+      <button class="btn-primary" (click)="closeSuccessModal()">
+        Voir mes réservations
+      </button>
+      <button class="btn-text" (click)="showSuccessModal = false">
+        Rester sur cette page
+      </button>
+    </div>
+  </div>
+</div>

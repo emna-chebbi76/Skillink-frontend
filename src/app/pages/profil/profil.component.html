@@ -1,0 +1,234 @@
+<div class="profil-container">
+  <div class="profil-header">
+    <div class="header-bg">
+      <div class="header-overlay"></div>
+      <div class="header-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+    </div>
+    <div class="header-content">
+      <div class="user-avatar-large">
+        <img *ngIf="previewImage" [src]="previewImage" alt="Avatar" class="avatar-img">
+        <span *ngIf="!previewImage && currentUser">{{ getInitials(currentUser) }}</span>
+        <label for="avatar-input" class="edit-avatar-btn" title="Changer la photo de profil">
+          <i class="fa-solid fa-camera"></i>
+        </label>
+        <input type="file" id="avatar-input" (change)="onFileSelected($event)" accept="image/*" style="display: none">
+      </div>
+      <div class="user-info">
+        <div class="user-title-row">
+          <h1>{{ currentUser?.prenom }} {{ currentUser?.nom }}</h1>
+        </div>
+        <p class="user-email"><i class="fa-solid fa-envelope"></i> {{ currentUser?.email }}</p>
+        <p class="user-phone" *ngIf="currentUser?.telephone"><i class="fa-solid fa-phone"></i> {{ currentUser?.telephone }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="profil-content">
+    <div class="main-column">
+      <div class="profil-card card">
+        <div class="card-header">
+          <div class="header-icon">
+            <i class="fa-solid fa-user-gear"></i>
+          </div>
+          <div class="header-text">
+            <h2>Informations Personnelles</h2>
+            <p>Mettez à jour vos informations pour rester à jour sur Skillink.</p>
+          </div>
+        </div>
+
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profil-form">
+
+          <!-- Identité -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="fa-solid fa-address-card"></i> Identité</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Prénom</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-user"></i>
+                  <input type="text" formControlName="prenom" placeholder="Votre prénom">
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Nom</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-user"></i>
+                  <input type="text" formControlName="nom" placeholder="Votre nom">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="fa-solid fa-paper-plane"></i> Contact & Compte</h3>
+            <div class="form-grid">
+              <div class="form-field disabled-field">
+                <label>Adresse Email</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-lock"></i>
+                  <input type="email" formControlName="email">
+                </div>
+                <p class="field-hint">Email sécurisé.</p>
+              </div>
+
+              <!-- ── Téléphone avec drapeau ── -->
+              <div class="form-field">
+                <label>Numéro de téléphone</label>
+                <div class="input-wrapper phone-wrapper">
+                  <span class="phone-flag">
+                    <img src="https://flagcdn.com/w20/tn.png" alt="TN"> +216
+                  </span>
+                  <input type="tel" formControlName="telephone" placeholder="22 123 456">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Présentation -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="fa-solid fa-quote-left"></i> Présentation</h3>
+            <div class="form-field full-width">
+              <label>Bio / Description professionnelle</label>
+              <textarea formControlName="bio" rows="6"
+                        placeholder="Partagez votre expertise et ce qui vous rend unique..."></textarea>
+              <div class="textarea-footer">
+                <p class="field-hint">Visible par les autres membres sur votre profil public.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <div class="success-alert" *ngIf="successMessage">
+              <i class="fa-solid fa-check-double"></i> {{ successMessage }}
+            </div>
+            <button type="submit" class="btn-save" [disabled]="isSaving || profileForm.invalid">
+              <span *ngIf="!isSaving"><i class="fa-solid fa-cloud-arrow-up"></i> Mettre à jour le profil</span>
+              <span *ngIf="isSaving"><i class="fa-solid fa-circle-notch fa-spin"></i> Traitement en cours...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="side-column">
+      <div class="profil-card card account-card">
+        <div class="card-header">
+          <div class="header-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="header-text">
+            <h2>Compte & Sécurité</h2>
+          </div>
+        </div>
+
+        <div class="account-stats">
+          <div class="stat-item">
+            <div class="stat-info">
+              <span class="stat-label">Statut du compte</span>
+              <span class="stat-value verified"><i class="fa-solid fa-circle-check"></i> Vérifié</span>
+            </div>
+            <i class="fa-solid fa-certificate status-icon"></i>
+          </div>
+          <div class="stat-item">
+            <div class="stat-info">
+              <span class="stat-label">Type de compte</span>
+              <span class="stat-value">{{ currentUser?.role === 'prestataire' ? 'Professionnel' : 'Client Standard' }}</span>
+            </div>
+            <i class="fa-solid fa-user-tag status-icon"></i>
+          </div>
+          <div class="stat-item">
+            <div class="stat-info">
+              <span class="stat-label">Membre depuis</span>
+              <span class="stat-value">Avril 2024</span>
+            </div>
+            <i class="fa-solid fa-calendar-days status-icon"></i>
+          </div>
+        </div>
+
+        <div class="side-actions">
+          <button class="btn-outline" (click)="openPasswordModal()">
+            <i class="fa-solid fa-key"></i> Modifier le mot de passe
+          </button>
+          <button class="btn-text-danger" (click)="openDeleteModal()">
+            <i class="fa-solid fa-trash-can"></i> Supprimer mon compte
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal Mot de passe ── -->
+<div class="modal-overlay" *ngIf="showPasswordModal" (click)="closePasswordModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-key"></i> Modifier le mot de passe</h3>
+      <button class="close-btn" (click)="closePasswordModal()"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="modal-form">
+      <div class="field">
+        <label>Mot de passe actuel <span>*</span></label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" formControlName="currentPassword" placeholder="Votre mot de passe actuel">
+        </div>
+      </div>
+      <div class="field">
+        <label>Nouveau mot de passe <span>*</span></label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-lock-open"></i>
+          <input type="password" formControlName="newPassword" placeholder="Minimum 6 caractères">
+        </div>
+      </div>
+      <div class="field">
+        <label>Confirmer le mot de passe <span>*</span></label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-check-double"></i>
+          <input type="password" formControlName="confirmPassword" placeholder="Répétez le nouveau mot de passe">
+        </div>
+      </div>
+      <div class="modal-feedback error"   *ngIf="passwordError">   <i class="fa-solid fa-circle-exclamation"></i> {{ passwordError }}   </div>
+      <div class="modal-feedback success" *ngIf="passwordSuccess"> <i class="fa-solid fa-circle-check"></i>       {{ passwordSuccess }} </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="closePasswordModal()">Annuler</button>
+        <button type="submit" class="btn-submit" [disabled]="passwordForm.invalid || isSavingPassword">
+          <i class="fa-solid fa-floppy-disk"></i>
+          {{ isSavingPassword ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── Modal Suppression ── -->
+<div class="modal-overlay danger-overlay" *ngIf="showDeleteModal" (click)="closeDeleteModal()">
+  <div class="modal-box danger-box" (click)="$event.stopPropagation()">
+    <div class="modal-header danger-header">
+      <h3><i class="fa-solid fa-triangle-exclamation"></i> Supprimer mon compte</h3>
+      <button class="close-btn" (click)="closeDeleteModal()"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="danger-body">
+      <p class="danger-warning">
+        Cette action est <strong>irréversible</strong>. Toutes vos données, réservations et services seront définitivement supprimés.
+      </p>
+      <div class="field">
+        <label>Tapez <strong>SUPPRIMER</strong> pour confirmer</label>
+        <input type="text" [(ngModel)]="deleteConfirmText" placeholder="SUPPRIMER" class="confirm-input">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" (click)="closeDeleteModal()">Annuler</button>
+      <button type="button" class="btn-danger-confirm"
+              [disabled]="deleteConfirmText !== 'SUPPRIMER' || isDeletingAccount"
+              (click)="onDeleteAccount()">
+        <i class="fa-solid fa-trash-can"></i>
+        {{ isDeletingAccount ? 'Suppression...' : 'Supprimer définitivement' }}
+      </button>
+    </div>
+  </div>
+</div>
